@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "./Printforgelanding.css";
 import logo from "./printforge-logo.png";
+import Catalogo from "./PrintforgeCatalogo";
 import {
   Printer,
   Zap,
@@ -21,8 +22,6 @@ import {
   MapPin,
 } from "lucide-react";
 
-
-
 /* ---------------- Datos de contacto reales ---------------- */
 const WHATSAPP_NUMBER = "529999937698"; // +52 1 999 993 7698
 const WHATSAPP_MESSAGE = "Hola, me interesa una cotización";
@@ -41,6 +40,7 @@ const MAPS_EMBED_SRC =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3725.6189494817177!2d-89.5969159250504!3d20.967812289869933!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f5671a85ba47899%3A0xd3093dcbd3287301!2sPrintForge3d!5e0!3m2!1ses!2smx!4v1793994274037!5m2!1ses!2smx";
 const EMAIL = "printforge3d.1@gmail.com";
 const EMAIL_LINK = `mailto:${EMAIL}`;
+const TIENDA_EN_LINEA_ACTIVA = false;
 
 const TICKER_ITEMS = [
   "COTIZACIÓN EN MENOS DE 24H",
@@ -180,6 +180,12 @@ function useReveal() {
   return [ref, visible];
 }
 
+/* Función normal (no es un hook), por eso puede ir fuera del componente. */
+const getView = () =>
+  TIENDA_EN_LINEA_ACTIVA && window.location.hash === "#/catalogo"
+    ? "catalogo"
+    : "home";
+
 function Reveal({ children, className = "", delay = 0 }) {
   const [ref, visible] = useReveal();
   return (
@@ -209,6 +215,7 @@ export default function PrintForgeLanding() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
   const [scrolled, setScrolled] = useState(false);
+  const [view, setView] = useState(getView);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -216,16 +223,40 @@ export default function PrintForgeLanding() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // "Servicios", "Proceso" y "Nosotros" siguen siendo anclas internas.
-  // "Catálogo" abre el flipbook real en una pestaña nueva.
+  // Escucha cambios del hash para alternar entre inicio y catálogo
+  useEffect(() => {
+    const onHashChange = () => setView(getView());
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  // Al cambiar de vista, regresa arriba
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [view]);
+
+  // "Servicios", "Proceso", "Nosotros", "Ubicación" y "Contacto" son anclas internas.
   const navLinks = [
     { label: "Servicios", href: "#servicios" },
-    { label: "Catálogo", href: CATALOG_LINK, external: true },
+    ...(TIENDA_EN_LINEA_ACTIVA
+      ? [{ label: "Catálogo", href: "#/catalogo" }]
+      : []),
     { label: "Proceso", href: "#proceso" },
     { label: "Nosotros", href: "#nosotros" },
     { label: "Ubicación", href: "#ubicacion" },
     { label: "Contacto", href: "#contacto" },
   ];
+
+  // Todos los hooks van arriba de este return anticipado
+  if (view === "catalogo") {
+    return (
+      <Catalogo
+        onBack={() => {
+          window.location.hash = "";
+        }}
+      />
+    );
+  }
 
   return (
     <div className="pf-root">
@@ -333,14 +364,11 @@ export default function PrintForgeLanding() {
               >
                 Cotiza tu proyecto <ArrowRight size={15} />
               </a>
-              <a
-                className="pf-btn pf-btn--secondary"
-                href={CATALOG_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Ver catálogo
-              </a>
+              {TIENDA_EN_LINEA_ACTIVA && (
+                <a className="pf-btn pf-btn--secondary" href="#/catalogo">
+                  Ver catálogo
+                </a>
+              )}
             </div>
 
             <div className="pf-hero-specs">

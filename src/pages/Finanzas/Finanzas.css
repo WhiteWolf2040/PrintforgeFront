@@ -63,3 +63,30 @@
   background: none; border: none; color: var(--text-muted); font-size: 18px; cursor: pointer; line-height: 1;
 }
 .fin-gasto-acciones .eliminar:hover { color: var(--accent-bright, #ef4444); }
+
+@media (max-width: 640px) {
+  .fin {
+    padding: 18px 14px calc(32px + env(safe-area-inset-bottom));
+  }
+
+  .fin-header { align-items: center; }
+  .fin-title { font-size: 20px; }
+  .fin-mes-input { max-width: 155px; min-height: 44px; }
+
+  .fin-section { padding: 14px; }
+  .fin-tabla-wrap {
+    margin-right: -4px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .fin-tabla { min-width: 640px; }
+  .fin-tabla th, .fin-tabla td { padding: 10px 9px; }
+
+  .fin-lista-header { align-items: flex-start; flex-wrap: wrap; gap: 6px; }
+  .fin-lista-total { width: 100%; }
+  .fin-gasto-card { align-items: flex-start; flex-wrap: wrap; gap: 10px; }
+  .fin-gasto-info { min-width: 0; width: 100%; overflow-wrap: anywhere; }
+  .fin-gasto-acciones { width: 100%; justify-content: space-between; }
+  .fin-gasto-acciones .eliminar { min-width: 44px; min-height: 44px; }
+}

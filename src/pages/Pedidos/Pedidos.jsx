@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { authFetch } from "../../config/auth";
 import ReciboTicket from "./ReciboTicket";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import "./Pedidos.css";
 
 const money = (n) =>
@@ -49,9 +49,18 @@ function ModalAnticipo({ montoTotal, onCancelar, onConfirmar, enviando }) {
   const montoValido = Number(monto) > 0 && Number(monto) <= montoTotal;
 
   return (
-    <div className="ped-modal-overlay" onClick={onCancelar}>
-      <div className="ped-modal ped-modal-anticipo" onClick={(e) => e.stopPropagation()}>
-        <h3 className="ped-anticipo-titulo">Registrar anticipo</h3>
+    <div className="ped-modal-overlay" onClick={() => !enviando && onCancelar()}>
+      <div
+        className="ped-modal ped-modal-anticipo"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ped-anticipo-titulo"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button type="button" className="ped-modal-cerrar" aria-label="Cerrar modal" onClick={onCancelar} disabled={enviando}>
+          <X size={20} />
+        </button>
+        <h3 className="ped-anticipo-titulo" id="ped-anticipo-titulo">Registrar anticipo</h3>
         <p className="ped-anticipo-subtitulo">
           Monto total del pedido: <strong>{money(montoTotal)}</strong>
         </p>
@@ -276,7 +285,7 @@ export default function Pedidos() {
         <button className="ped-toggle-cancelados" onClick={() => setVerCancelados((v) => !v)}>
           {verCancelados ? "Ocultar cancelados" : "Ver cancelados"}
         </button>
-        <button className="ped-nuevo-btn" onClick={() => navigate("/cotizaciones/pendientes")}>
+        <button className="ped-nuevo-btn" onClick={() => navigate("/cotizaciones")}>
           + Nuevo pedido
         </button>
       </div>
@@ -331,12 +340,20 @@ export default function Pedidos() {
 </div>
       {pedidoSeleccionado && (
         <div className="ped-modal-overlay" onClick={cerrarModal}>
-          <div className="ped-modal ped-modal-detalle" onClick={(e) => e.stopPropagation()}>
-            <button className="ped-modal-cerrar" onClick={cerrarModal}>×</button>
+          <div
+            className="ped-modal ped-modal-detalle"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="ped-detalle-titulo"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button type="button" className="ped-modal-cerrar" aria-label="Cerrar detalle del pedido" onClick={cerrarModal}>
+              <X size={20} />
+            </button>
 
             <div className="ped-detalle-header">
               <span className="ped-modal-codigo">{pedidoSeleccionado.folio}</span>
-              <h2>{pedidoSeleccionado.cliente?.nombre || "Sin cliente asignado"}</h2>
+              <h2 id="ped-detalle-titulo">{pedidoSeleccionado.cliente?.nombre || "Sin cliente asignado"}</h2>
               <p className="ped-modal-desc">{pedidoSeleccionado.descripcion || "Sin descripción"}</p>
             </div>
 

@@ -1,26 +1,19 @@
 :root {
-  /* Fondo */
-  --bg-app: #0a0b0f;
-  --bg-panel: #101218;
-  --bg-card: #15171e;
-  --bg-card-hover: #1a1d25;
-  --border-subtle: #24262f;
-  --border-strong: #33363f;
-
-  /* Texto */
-  --text-primary: #e8e9ec;
-  --text-secondary: #8b93a1;
-  --text-muted: #5b6270;
-
-  /* Marca (paleta roja) */
-  --accent: #D90D1E;
-  --accent-hover: #A60808;
-  --accent-bright: #F20F0F;
+  --bg-app: #ffffff;
+  --bg-panel: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #fff7f7;
+  --border-subtle: #eadede;
+  --border-strong: #d7c3c5;
+  --text-primary: #241e1f;
+  --text-secondary: #62585a;
+  --text-muted: #837779;
+  --accent: #d90d1e;
+  --accent-hover: #a60808;
+  --accent-bright: #d90d1e;
   --accent-dark: #590303;
   --accent-deep: #400202;
-  --accent-soft: rgba(217, 13, 30, 0.12);
-
-  /* Semánticos (independientes de la marca) */
+  --accent-soft: rgba(217, 13, 30, 0.1);
   --success: #22c55e;
   --success-soft: rgba(34, 197, 94, 0.12);
   --warning: #eab308;
@@ -32,7 +25,70 @@
   --radius-pill: 999px;
 }
 
-body { background: var(--bg-app); color: var(--text-primary); font-family: "Inter", system-ui, -apple-system, sans-serif; }
+body {
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  min-height: 100dvh;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+.app-shell,
+.home {
+  width: 100%;
+  min-width: 0;
+  min-height: 100dvh;
+  background: var(--bg-app);
+  color: var(--text-primary);
+}
+
+.app-contenido {
+  width: 100%;
+  min-width: 0;
+}
+
+.app-shell input,
+.app-shell select,
+.app-shell textarea,
+.home input,
+.home select,
+.home textarea {
+  min-width: 0;
+  font-family: inherit;
+}
+
+.app-shell button,
+.home button {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.app-shell button:hover:not(:disabled),
+.home button:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.app-shell button:focus-visible,
+.home button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.app-shell input,
+.app-shell select,
+.app-shell textarea,
+.home input,
+.home select,
+.home textarea {
+  background: #ffffff;
+  color: var(--text-primary);
+}
 
 .input {
   background: var(--bg-panel);
@@ -49,3 +105,19 @@ body { background: var(--bg-app); color: var(--text-primary); font-family: "Inte
 .mensaje { padding: 10px 14px; border-radius: var(--radius-sm); font-size: 13px; margin: 10px 0; }
 .mensaje.ok { background: var(--success-soft); color: var(--success); }
 .mensaje.error { background: var(--accent-soft); color: var(--accent-bright); }
+
+@media (max-width: 640px) {
+  .app-shell input,
+  .app-shell select,
+  .app-shell textarea,
+  .home input,
+  .home select,
+  .home textarea {
+    font-size: 16px;
+  }
+
+  .app-shell button,
+  .home button {
+    touch-action: manipulation;
+  }
+}

@@ -6,8 +6,8 @@
   justify-content: space-between;
   gap: 24px;
   padding: 14px 28px;
-  background: #0b0f16;
-  border-bottom: 1px dashed #d52626;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-subtle);
   position: sticky;
   top: 0;
   z-index: 40;
@@ -37,25 +37,25 @@
   width: 26px;
   height: 26px;
   border-radius: 7px;
-  background: rgba(45, 212, 238, 0.12);
-  color: #e72020;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .navbar-marca-nombre {
   font-weight: 700;
   font-size: 15px;
-  color: #f3e7e7;
+  color: var(--text-primary);
   letter-spacing: 0.01em;
 }
 
 .navbar-separador {
-  color: #3a4a56;
+  color: var(--text-muted);
   font-size: 14px;
 }
 
 .navbar-seccion {
   font-size: 14px;
-  color: #d02929;
+  color: var(--accent);
   text-decoration: none;
   white-space: nowrap;
   overflow: hidden;
@@ -92,19 +92,19 @@
   height: 28px;
   border-radius: 50%;
   object-fit: cover;
-  background: #1c2733;
+  background: var(--accent-soft);
 }
 
 .navbar-usuario-nombre {
   font-size: 13px;
-  color: #aebac6;
+  color: var(--text-secondary);
   white-space: nowrap;
 }
 
 .navbar-logout {
-  border: 1px solid #24313d;
-  background: transparent;
-  color: #c3ccd6;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #ffffff;
   font-size: 13px;
   padding: 7px 14px;
   border-radius: 8px;
@@ -114,8 +114,8 @@
 }
 
 .navbar-logout:hover {
-  background: #ca1d1d;
-  border-color: #f52323;
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
 /* ---------- Link "volver" reutilizable dentro del contenido ---------- */
@@ -125,13 +125,13 @@
   align-items: center;
   gap: 4px;
   font-size: 13px;
-  color: #7f97a3;
+  color: var(--text-secondary);
   text-decoration: none;
   margin-bottom: 10px;
 }
 
 .volver-link:hover {
-  color: #f41f1f;
+  color: var(--accent);
 }
 
 /* ---------- Responsive ---------- */
@@ -149,5 +149,31 @@
 
   .navbar-seccion {
     max-width: 140px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+
+  .navbar-izquierda {
+    width: 100%;
+  }
+
+  .navbar-derecha {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .navbar-logout {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+
+  .navbar-usuario {
+    min-width: 0;
   }
 }

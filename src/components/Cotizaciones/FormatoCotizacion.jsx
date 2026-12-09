@@ -1,4 +1,4 @@
-import React, { forwardRef } from "react";
+import { forwardRef } from "react";
 import "./FormatoCotizacion.css";
 
 const money = (n) =>
@@ -46,11 +46,27 @@ const FormatoCotizacion = forwardRef(function FormatoCotizacion({ datos }, ref) 
     cantidad = 1,
     descripcionItem,
     precioUnitario = 0,
+    precioBase,
+    subtotal,
+    descuentoMayoreo = 0,
+    ivaPorcentaje,
+    ivaMonto,
+    retencionIsrPorcentaje = 0,
+    retencionIsrMonto = 0,
     total = 0,
+    renglones = [],
     terminos = [],
     responsable = "RESPONSABLE DE PRINTFORGE 3D",
     telefono,
   } = datos || {};
+  const filas = renglones.length
+    ? renglones
+    : [{
+        cantidad,
+        descripcion: descripcionItem || descripcionProducto,
+        precioUnitario,
+        total,
+      }];
 
   return (
     <div className="fc-pagina" ref={ref}>
@@ -124,30 +140,62 @@ const FormatoCotizacion = forwardRef(function FormatoCotizacion({ datos }, ref) 
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td>{cantidad}</td>
-            <td>{descripcionItem || descripcionProducto || "—"}</td>
-            <td>{money(precioUnitario)}</td>
-            <td>{money(total)}</td>
-          </tr>
-          {/* filas vacías para mantener la altura del formato, igual que el original */}
-          <tr className="fc-fila-vacia">
-            <td>&nbsp;</td>
-            <td></td>
-            <td></td>
-            <td></td>
-          </tr>
-          <tr className="fc-fila-vacia">
-            <td>&nbsp;</td>
-            <td></td>
-            <td></td>
-            <td></td>
-          </tr>
+          {filas.map((fila, indice) => (
+            <tr key={`${fila.descripcion}-${indice}`}>
+              <td>{fila.cantidad}</td>
+              <td>{fila.descripcion || "—"}</td>
+              <td>{money(fila.precioUnitario)}</td>
+              <td>{money(fila.total)}</td>
+            </tr>
+          ))}
+          {Array.from({ length: Math.max(0, 3 - filas.length) }, (_, indice) => (
+            <tr className="fc-fila-vacia" key={`vacia-${indice}`}>
+              <td>&nbsp;</td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+          ))}
         </tbody>
         <tfoot>
+          {descuentoMayoreo > 0 && precioBase != null && (
+            <tr>
+              <td colSpan={2}></td>
+              <th>Precio antes de descuento</th>
+              <td>{money(precioBase)}</td>
+            </tr>
+          )}
+          {subtotal != null && (
+            <tr>
+              <td colSpan={2}></td>
+              <th>Subtotal</th>
+              <td>{money(subtotal)}</td>
+            </tr>
+          )}
+          {descuentoMayoreo > 0 && (
+            <tr>
+              <td colSpan={2}></td>
+              <th>Descuento de mayoreo</th>
+              <td>-{money(descuentoMayoreo)}</td>
+            </tr>
+          )}
+          {ivaMonto != null && (
+            <tr>
+              <td colSpan={2}></td>
+              <th>IVA {ivaPorcentaje != null ? `(${ivaPorcentaje}%)` : ""}</th>
+              <td>{money(ivaMonto)}</td>
+            </tr>
+          )}
+          {retencionIsrMonto > 0 && (
+            <tr>
+              <td colSpan={2}></td>
+              <th>Retención ISR ({retencionIsrPorcentaje}%)</th>
+              <td>-{money(retencionIsrMonto)}</td>
+            </tr>
+          )}
           <tr>
             <td colSpan={2}></td>
-            <th>Total</th>
+            <th>Total a pagar</th>
             <td className="fc-total-monto">{money(total)}</td>
           </tr>
         </tfoot>

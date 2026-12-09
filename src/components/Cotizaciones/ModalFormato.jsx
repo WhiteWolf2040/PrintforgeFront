@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { X } from "lucide-react";
 import FormatoCotizacion from "./FormatoCotizacion";
 import { generarPdfDesdeElemento } from "../../utils/generarPdfCotizacion";
 import "./ModalFormato.css";
@@ -20,7 +21,7 @@ const NEGOCIO_DEFAULT = {
 /**
  * Recibe `datosBase` ya calculados (cantidad, descripcionItem, precioUnitario, total, etc.)
  * y arma el estado editable del formato. Se usa tanto desde Cotizaciones.jsx (antes de guardar)
- * como desde CotizacionesPendientes.jsx (con datos ya guardados en la BD).
+ * como desde Cotizaciones.jsx para mostrar cotizaciones nuevas o guardadas.
  *
  * Props:
  * - datosBase: { descripcionProducto, cantidad, descripcionItem, precioUnitario, total, clienteNombre }
@@ -32,7 +33,10 @@ export default function ModalFormato({ datosBase, onCerrar, onConfirmarPedido, c
   const refFormato = useRef(null);
   const [descargando, setDescargando] = useState(false);
 
-  const [clienteContacto, setClienteContacto] = useState("");
+  const [clienteContacto, setClienteContacto] = useState(
+    () => datosBase?.clienteContacto
+      || [datosBase?.clienteTelefono, datosBase?.clienteEmail].filter(Boolean).join(" · ")
+  );
   const [negocioContacto, setNegocioContacto] = useState(NEGOCIO_DEFAULT.contacto);
   const [validezDias, setValidezDias] = useState(7);
   const [responsable, setResponsable] = useState("RESPONSABLE DE PRINTFORGE 3D");
@@ -44,11 +48,17 @@ export default function ModalFormato({ datosBase, onCerrar, onConfirmarPedido, c
   const hoy = fecha;
 
   useEffect(() => {
+    const overflowAnterior = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = "";
+    const cerrarConEscape = (event) => {
+      if (event.key === "Escape" && !confirmando && !descargando) onCerrar();
     };
-  }, []);
+    window.addEventListener("keydown", cerrarConEscape);
+    return () => {
+      document.body.style.overflow = overflowAnterior;
+      window.removeEventListener("keydown", cerrarConEscape);
+    };
+  }, [onCerrar, confirmando, descargando]);
 
   const datosFormato = {
     fecha,
@@ -61,6 +71,14 @@ export default function ModalFormato({ datosBase, onCerrar, onConfirmarPedido, c
     cantidad: datosBase?.cantidad ?? 1,
     descripcionItem: datosBase?.descripcionItem,
     precioUnitario: datosBase?.precioUnitario ?? 0,
+    precioBase: datosBase?.precioBase,
+    subtotal: datosBase?.subtotal,
+    descuentoMayoreo: datosBase?.descuentoMayoreo ?? 0,
+    ivaPorcentaje: datosBase?.ivaPorcentaje,
+    ivaMonto: datosBase?.ivaMonto,
+    retencionIsrPorcentaje: datosBase?.retencionIsrPorcentaje ?? 0,
+    retencionIsrMonto: datosBase?.retencionIsrMonto ?? 0,
+    renglones: datosBase?.renglones ?? [],
     total: datosBase?.total ?? 0,
     terminos: terminos.split("\n").filter((linea) => linea.trim() !== ""),
     responsable,
@@ -85,10 +103,19 @@ export default function ModalFormato({ datosBase, onCerrar, onConfirmarPedido, c
   };
 
   return (
-    <div className="mf-overlay" onClick={onCerrar}>
-      <div className="mf-modal" onClick={(e) => e.stopPropagation()}>
+    <div className="mf-overlay" onClick={() => !confirmando && !descargando && onCerrar()}>
+      <div className="mf-modal" role="dialog" aria-modal="true" aria-labelledby="mf-titulo" onClick={(e) => e.stopPropagation()}>
+        <button
+          type="button"
+          className="mf-cerrar"
+          aria-label="Cerrar modal"
+          onClick={onCerrar}
+          disabled={confirmando || descargando}
+        >
+          <X size={20} />
+        </button>
         <div className="mf-columna-editar">
-          <h3 className="mf-titulo">Formato de cotización</h3>
+          <h3 className="mf-titulo" id="mf-titulo">Formato de cotización</h3>
           <p className="mf-ayuda">
             Estos datos se autollenan con lo capturado; puedes ajustarlos antes de
             descargar o de pasar a pedido.

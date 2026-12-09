@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import Protectedroute from "./components/Protectedroute";
 import Layout from "./components/Layout/Layout";
 
@@ -7,10 +7,10 @@ import Home from "./pages/dashboard/Home";
 import Cotizaciones from "./pages/Cotizaciones/Cotizaciones";
 import Clientes from "./pages/Clientes/Clientes";
 import Pedidos from "./pages/Pedidos/Pedidos";
-import CotizacionesPendientes from "./pages/Cotizaciones/CotizacionesPendientes";
 import PagosGastos from "./pages/Finanzas/PagosGastos";
 import GastosTaller from "./pages/Finanzas/GastosTaller";
 import Materiales from "./pages/Materiales/Materiales";
+import Eventos from "./pages/Eventos/Eventos";
 import Printforgelanding from "./components/Printforgelanding";
 
 
@@ -18,114 +18,96 @@ function App() {
   return (
     <Router>
       <Routes>
-
-        {/* Pública */}
         <Route path="/login" element={<Login />} />
 
-        {/* Privada */}
-       {/* <Route path="/home" element={<Home />} /> */}
+        <Route
+          path="/home"
+          element={
+            <Protectedroute>
+              <Home />
+            </Protectedroute>
+          }
+        />
 
-          
-        <Route element={<Layout seccion="Cotizaciones" volverA="/" />}>
-          <Route path="/cotizaciones" element={<Cotizaciones />} />
+        <Route element={<Layout seccion="Cotizaciones" volverA="/home" />}>
+          <Route
+            path="/cotizaciones"
+            element={
+              <Protectedroute>
+                <Cotizaciones />
+              </Protectedroute>
+            }
+          />
         </Route>
-        
-      <Route element={<Layout seccion="Clientes" volverA="/" />}>
-        <Route path="/clientes" element={
-          <Protectedroute>
-            <Clientes />
-          </Protectedroute>
-        } />
-      </Route>
 
-        <Route element={<Layout seccion="Seguimiento de Pedidos" volverA="/" />}>
-          <Route path="/pedidos" element={<Pedidos />} />
+        <Route element={<Layout seccion="Clientes" volverA="/home" />}>
+          <Route
+            path="/clientes"
+            element={
+              <Protectedroute>
+                <Clientes />
+              </Protectedroute>
+            }
+          />
         </Route>
 
+        <Route element={<Layout seccion="Seguimiento de Pedidos" volverA="/home" />}>
+          <Route
+            path="/pedidos"
+            element={
+              <Protectedroute>
+                <Pedidos />
+              </Protectedroute>
+            }
+          />
+        </Route>
 
-     <Route element={<Layout seccion="Cotizaciones pendientes" volverA="/cotizaciones" />}>
-        <Route path="/cotizaciones/pendientes" element={<CotizacionesPendientes />} />
-      </Route>
+        <Route path="/cotizaciones/pendientes" element={<Navigate to="/cotizaciones" replace />} />
 
-      <Route element={<Layout seccion="Pagos y Gastos" volverA="/" />}>
+        <Route element={<Layout seccion="Pagos y Gastos" volverA="/home" />}>
           <Route path="/pagos-gastos" element={
-                <Protectedroute>
-                  <PagosGastos />
-                </Protectedroute>
-              } />
-            </Route>
+            <Protectedroute>
+              <PagosGastos />
+            </Protectedroute>
+          } />
+        </Route>
 
-            <Route element={<Layout seccion="Gastos de Taller" volverA="/" />}>
-              <Route path="/gastos-taller" element={
-                <Protectedroute>
-                  <GastosTaller />
-                </Protectedroute>
-              } />
-            </Route>
+        <Route element={<Layout seccion="Gastos de Taller" volverA="/home" />}>
+          <Route path="/gastos-taller" element={
+            <Protectedroute>
+              <GastosTaller />
+            </Protectedroute>
+          } />
+        </Route>
 
-            <Route element={<Layout seccion="Materiales" volverA="/" />}>
-                <Route path="/materiales" element={
-                  <Protectedroute >
-                    <Materiales />
-                  </Protectedroute>
-                } />
-              </Route>
+        <Route element={<Layout seccion="Materiales" volverA="/home" />}>
+          <Route
+            path="/materiales"
+            element={
+              <Protectedroute>
+                <Materiales />
+              </Protectedroute>
+            }
+          />
+        </Route>
 
-              <Route path="/" element={<Printforgelanding />} />.
+        <Route element={<Layout seccion="Eventos" volverA="/home" />}>
+          <Route
+            path="/eventos"
+            element={
+              <Protectedroute>
+                <Eventos />
+              </Protectedroute>
+            }
+          />
+        </Route>
 
-
- 
-
-
-
-        {/*
-         Crear lo de Clientes.jsx, Cotizaciones.jsx, etc.
-          en src/pages/, agrega aquí su <Route> 
-
-    
-        */}
-
+        <Route path="/" element={<Printforgelanding />} />
       </Routes>
     </Router>
   );
 }
 
 export default App;
-
- {/*   <Route path="/clientes" element={
-          <ProtectedRoute>
-            <Clientes />
-          </ProtectedRoute>
-        } />
-
-        <Route path="/cotizaciones" element={
-          <ProtectedRoute>
-            <Cotizaciones />
-          </ProtectedRoute>
-        } />
-
-        <Route path="/materiales" element={
-          <ProtectedRoute>
-            <Materiales />
-          </ProtectedRoute>
-        } />
-
-        <Route path="/pedidos" element={
-          <ProtectedRoute>
-            <Pedidos />
-          </ProtectedRoute>
-        } />
-
-        <Route path="/pagos" element={
-          <ProtectedRoute>
-            <Pagos />
-          </ProtectedRoute>
-        } />
-
-        <Route path="/gastos" element={
-          <ProtectedRoute>
-            <Gastos />
-          </ProtectedRoute>
-        } /> */}
 
         

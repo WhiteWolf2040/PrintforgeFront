@@ -52,3 +52,47 @@
 
 .modulo-nombre { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
 .modulo-detalle { font-size: 13px; color: var(--text-secondary); line-height: 1.4; }
+
+@media (max-width: 640px) {
+  .home-topbar {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .home-brand {
+    min-width: 0;
+    font-size: 13px;
+  }
+
+  .home-brand-seccion {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .home-usuario {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .logout-btn {
+    min-height: 44px;
+  }
+
+  .home-main {
+    padding: 24px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+
+  .home-title {
+    font-size: clamp(21px, 6vw, 24px);
+  }
+
+  .modulos-grid {
+    gap: 12px;
+  }
+
+  .modulo-card {
+    padding: 16px;
+  }
+}

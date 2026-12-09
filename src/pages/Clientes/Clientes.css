@@ -1,14 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
-  --bg: #14161b;
-  --surface: #1c1f26;
-  --surface-2: #242833;
-  --border: #2e323c;
-  --text: #f2efe6;
-  --text-dim: #9aa0ac;
-  --accent: #3ed9b8;
-  --accent-hot: #ff6b4a;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #fff7f7;
+  --border: #eadede;
+  --text: #241e1f;
+  --text-dim: #62585a;
+  --accent: #d90d1e;
+  --accent-hot: #a60808;
 }
 
 .cli {
@@ -262,10 +262,21 @@
 
 @media (max-width: 640px) {
   .cli {
-    padding: 28px 20px 48px;
+    padding: 18px 14px calc(32px + env(safe-area-inset-bottom));
+  }
+
+  .cli-section {
+    padding: 15px;
   }
 
   .cli-card {
     flex-direction: column;
+    padding: 14px;
   }
+
+  .cli-card-info { min-width: 0; overflow-wrap: anywhere; }
+  .cli-card-acciones { width: 100%; }
+  .cli-card-acciones button { flex: 1; min-height: 44px; }
+  .cli-form-botones { flex-direction: column; }
+  .cli-form-botones button { min-height: 44px; }
 }

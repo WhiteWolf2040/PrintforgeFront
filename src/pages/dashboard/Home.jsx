@@ -1,7 +1,6 @@
 // pages/dashboard/Home.jsx
-import React from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { FileText, Package, TrendingUp, Database, Users, Sliders, Radio } from "lucide-react";
+import { FileText, Package, TrendingUp, Database, Users, Sliders, Radio, CalendarDays } from "lucide-react";
 import { getUsuario, logout } from "../../config/auth";
 import "./Home.css";
 
@@ -12,7 +11,7 @@ const MODULOS = [
   { nombre: "Materiales", detalle: "Inventario de filamentos y costo por gramo.", icono: Database, activo: true, to: "/materiales" },
   { nombre: "Clientes", detalle: "Contactos, notas y preferencias de cada cliente.", to: "/clientes", icono: Users, activo: true },
   { nombre: "Gastos de Taller", detalle: "Mantenimiento, repuestos y amortización.", to: "/gastos-taller", icono: Sliders, activo: true },
-   { nombre: "Cotizaciones Pendientes", detalle: "Cotizaciones que aún no han sido aprobadas.", to: "/cotizaciones/pendientes", icono: FileText, activo: true },
+  { nombre: "Eventos", detalle: "Inventario, ventas y rendimiento de cada evento.", to: "/eventos", icono: CalendarDays, activo: true },
 ];
 
 export default function Home() {

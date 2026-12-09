@@ -1,5 +1,3 @@
-// components/Navbar/Navbar.jsx
-import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Radio, ChevronLeft } from "lucide-react";
 import { getUsuario, logout } from "../../config/auth";
@@ -20,7 +18,7 @@ export default function Navbar({ seccion, volverA = "/", acciones }) {
   return (
     <header className="navbar">
       <div className="navbar-izquierda">
-        <Link to="/" className="navbar-marca">
+        <Link to="/home" className="navbar-marca">
           <span className="navbar-marca-icono">
             <Radio size={16} />
           </span>

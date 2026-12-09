@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { ChevronDown, Package } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ChevronDown, Package, X } from "lucide-react";
 import { authFetch } from "../../config/auth";
 import "./Materiales.css";
 
@@ -17,6 +17,7 @@ const VACIO_MATERIAL = {
   nombre: "",
   tipo: "PLA",
   color: "",
+  costo_rollo: "500",
   peso_rollo_gramos: "1000",
 };
 
@@ -35,8 +36,11 @@ function ModalNuevoMaterial({ onCancelar, onConfirmar, enviando, tipoPredefinido
   };
 
   return (
-    <div className="mat-modal-overlay" onClick={onCancelar}>
-      <div className="mat-modal" onClick={(e) => e.stopPropagation()}>
+    <div className="mat-modal-overlay" onClick={() => !enviando && onCancelar()}>
+      <div className="mat-modal" role="dialog" aria-modal="true" aria-label="Crear material" onClick={(e) => e.stopPropagation()}>
+        <button type="button" className="mat-modal-cerrar" aria-label="Cerrar modal" onClick={onCancelar} disabled={enviando}>
+          <X size={19} />
+        </button>
         <h3 className="mat-modal-titulo">
           {tipoPredefinido ? `Agregar ${tipoPredefinido}` : "Nuevo material"}
         </h3>
@@ -70,7 +74,7 @@ function ModalNuevoMaterial({ onCancelar, onConfirmar, enviando, tipoPredefinido
 
         <div className="campo-doble">
           <label className="mat-campo">
-            Costo del rollo (1 kg)
+            Costo del rollo (MXN)
             <input className="input" name="costo_rollo" placeholder="Ej. 400" value={form.costo_rollo} onChange={handleChange} />
           </label>
           <label className="mat-campo">
@@ -103,8 +107,11 @@ function ModalCompra({ material, onCancelar, onConfirmar, enviando }) {
   const [form, setForm] = useState(VACIO_COMPRA);
 
   return (
-    <div className="mat-modal-overlay" onClick={onCancelar}>
-      <div className="mat-modal" onClick={(e) => e.stopPropagation()}>
+    <div className="mat-modal-overlay" onClick={() => !enviando && onCancelar()}>
+      <div className="mat-modal" role="dialog" aria-modal="true" aria-label="Registrar compra de material" onClick={(e) => e.stopPropagation()}>
+        <button type="button" className="mat-modal-cerrar" aria-label="Cerrar modal" onClick={onCancelar} disabled={enviando}>
+          <X size={19} />
+        </button>
         <h3 className="mat-modal-titulo">Registrar compra</h3>
         <p className="mat-modal-subtitulo">{material.tipo} · {material.color}</p>
 
@@ -174,8 +181,11 @@ function ModalAjusteStock({ material, onCancelar, onConfirmar, enviando }) {
   const [motivo, setMotivo] = useState("");
 
   return (
-    <div className="mat-modal-overlay" onClick={onCancelar}>
-      <div className="mat-modal" onClick={(e) => e.stopPropagation()}>
+    <div className="mat-modal-overlay" onClick={() => !enviando && onCancelar()}>
+      <div className="mat-modal" role="dialog" aria-modal="true" aria-label="Ajustar stock de material" onClick={(e) => e.stopPropagation()}>
+        <button type="button" className="mat-modal-cerrar" aria-label="Cerrar modal" onClick={onCancelar} disabled={enviando}>
+          <X size={19} />
+        </button>
         <h3 className="mat-modal-titulo">Ajustar stock</h3>
         <p className="mat-modal-subtitulo">{material.tipo} · {material.color}</p>
         <p className="mat-modal-subtitulo">
@@ -222,8 +232,11 @@ function ModalAjusteStock({ material, onCancelar, onConfirmar, enviando }) {
 
 function ModalEliminarMaterial({ material, onCancelar, onConfirmar, enviando }) {
   return (
-    <div className="mat-modal-overlay" onClick={onCancelar}>
-      <div className="mat-modal" onClick={(e) => e.stopPropagation()}>
+    <div className="mat-modal-overlay" onClick={() => !enviando && onCancelar()}>
+      <div className="mat-modal" role="dialog" aria-modal="true" aria-label="Eliminar material" onClick={(e) => e.stopPropagation()}>
+        <button type="button" className="mat-modal-cerrar" aria-label="Cerrar modal" onClick={onCancelar} disabled={enviando}>
+          <X size={19} />
+        </button>
         <h3 className="mat-modal-titulo">Eliminar material</h3>
         <p className="mat-modal-subtitulo">
           ¿Estás seguro de eliminar <strong>{material.tipo} · {material.color}</strong>?
@@ -262,15 +275,21 @@ export default function Materiales() {
     setCargando(true);
     try {
       const data = await authFetch("/materiales");
-      if (data.success) setGrupos(data.data);
+      if (data.success) {
+        setGrupos(data.data);
+      } else {
+        setMensaje({ tipo: "error", texto: data.message || "No se pudo cargar el inventario." });
+      }
     } catch (error) {
-      setMensaje({ tipo: "error", texto: "No se pudo cargar el inventario." });
+      setMensaje({ tipo: "error", texto: error.message || "No se pudo cargar el inventario." });
     } finally {
       setCargando(false);
     }
   };
 
   useEffect(() => {
+    // The loader updates state only after its asynchronous request completes.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     cargar();
   }, []);
 
@@ -286,7 +305,7 @@ export default function Materiales() {
         setMensaje({ tipo: "error", texto: data.message || "No se pudo crear." });
       }
     } catch (error) {
-      setMensaje({ tipo: "error", texto: "No se pudo conectar con el servidor." });
+      setMensaje({ tipo: "error", texto: error.message || "No se pudo conectar con el servidor." });
     } finally {
       setEnviando(false);
     }
@@ -307,7 +326,7 @@ export default function Materiales() {
         setMensaje({ tipo: "error", texto: data.message || "No se pudo crear." });
       }
     } catch (error) {
-      setMensaje({ tipo: "error", texto: "No se pudo conectar con el servidor." });
+      setMensaje({ tipo: "error", texto: error.message || "No se pudo conectar con el servidor." });
     } finally {
       setEnviando(false);
     }
@@ -329,7 +348,7 @@ export default function Materiales() {
         setMensaje({ tipo: "error", texto: data.message || "No se pudo ajustar." });
       }
     } catch (error) {
-      setMensaje({ tipo: "error", texto: "No se pudo conectar con el servidor." });
+      setMensaje({ tipo: "error", texto: error.message || "No se pudo conectar con el servidor." });
     } finally {
       setEnviando(false);
     }
@@ -351,7 +370,7 @@ export default function Materiales() {
         setMensaje({ tipo: "error", texto: data.message || "No se pudo registrar." });
       }
     } catch (error) {
-      setMensaje({ tipo: "error", texto: "No se pudo conectar con el servidor." });
+      setMensaje({ tipo: "error", texto: error.message || "No se pudo conectar con el servidor." });
     } finally {
       setEnviando(false);
     }
@@ -370,7 +389,7 @@ export default function Materiales() {
         setMensaje({ tipo: "error", texto: data.message || "No se pudo eliminar." });
       }
     } catch (error) {
-      setMensaje({ tipo: "error", texto: "No se pudo conectar con el servidor." });
+      setMensaje({ tipo: "error", texto: error.message || "No se pudo conectar con el servidor." });
     } finally {
       setEnviando(false);
     }
@@ -388,7 +407,7 @@ export default function Materiales() {
         setMensaje({ tipo: "error", texto: data.message || "No se pudo eliminar la categoría." });
       }
     } catch (error) {
-      setMensaje({ tipo: "error", texto: "No se pudo conectar con el servidor." });
+      setMensaje({ tipo: "error", texto: error.message || "No se pudo conectar con el servidor." });
     } finally {
       setEnviando(false);
     }

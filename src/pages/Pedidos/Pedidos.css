@@ -74,7 +74,7 @@
 
 .ped-card:first-child { margin-top: 12px; }
 .ped-card:hover { border-color: var(--accent); background: var(--bg-card); }
-.ped-card-oscuro { background: #0e0f13; color: var(--text-muted); opacity: 0.65; }
+.ped-card-oscuro { background: #f5f2f2; color: var(--text-muted); opacity: 0.8; }
 .ped-card-oscuro:hover { border-color: var(--border-subtle); }
 
 
@@ -97,13 +97,21 @@
 }
 .ped-modal {
   width: 100%; max-width: 450px; background: var(--bg-card); border: 1px solid var(--border-subtle);
-  border-radius: 14px; padding: 22px; position: relative;
+  border-radius: 14px; padding: 22px; position: relative; max-height: 90dvh; overflow-y: auto;
 }
 .ped-modal-cerrar {
-  position: absolute; top: 14px; right: 16px; border: none; background: none;
-  color: var(--text-secondary); font-size: 20px; cursor: pointer; line-height: 1;
+  position: absolute; top: 10px; right: 10px; width: 40px; height: 40px;
+  display: grid; place-items: center; border: 1px solid var(--border-subtle);
+  border-radius: 50%; background: #fff; color: var(--text-secondary); cursor: pointer;
 }
-.ped-modal-cerrar:hover { color: var(--accent); }
+.ped-modal-cerrar:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
+.ped-modal-cerrar:disabled { opacity: .55; cursor: not-allowed; }
+.app-shell .ped-modal-cerrar {
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--text-secondary);
+}
 
 .ped-modal-codigo { font-size: 11px; color: var(--text-muted); font-weight: 700; letter-spacing: 0.03em; }
 .ped-modal-desc { font-size: 13px; color: var(--text-secondary); margin: 0; }
@@ -130,7 +138,7 @@
 .ped-btn-ticket:hover { background: var(--accent-hover); }
 
 /* ===== Detalle del pedido: secciones tipo mat-grupo ===== */
-.ped-modal-detalle { max-width: 460px; max-height: 85vh; overflow-y: auto; }
+.ped-modal-detalle { max-width: 460px; max-height: min(85vh, 85dvh); overflow-y: auto; }
 
 .ped-detalle-header { margin-bottom: 8px; }
 .ped-detalle-header h2 { margin: 4px 0 2px; font-size: 18px; }
@@ -174,4 +182,52 @@
 .ped-anticipo-campo {
   display: flex; flex-direction: column; gap: 6px; font-size: 12px;
   color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.03em;
+}
+
+@media (max-width: 640px) {
+  .ped {
+    padding: 18px 14px calc(32px + env(safe-area-inset-bottom));
+  }
+
+  .ped-toolbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ped-buscar {
+    flex: 1 1 100%;
+    max-width: none;
+    min-height: 44px;
+  }
+
+  .ped-toggle-cancelados,
+  .ped-nuevo-btn {
+    flex: 1;
+    min-height: 44px;
+    margin-left: 0;
+    padding: 9px 10px;
+    text-align: center;
+  }
+
+  .ped-grupo-header { padding: 15px 13px; }
+  .ped-grupo-body { padding: 0 12px 12px; max-height: 55dvh; }
+  .ped-card { padding: 13px; }
+  .ped-card-top { gap: 10px; }
+  .ped-card-bottom { flex-wrap: wrap; }
+
+  .ped-modal-overlay,
+  .modal-overlay {
+    align-items: flex-end;
+    padding: 10px 10px calc(10px + env(safe-area-inset-bottom));
+  }
+
+  .ped-modal {
+    max-height: calc(100dvh - 20px - env(safe-area-inset-bottom));
+    padding: 56px 16px 16px;
+  }
+
+  .ped-modal-detalle { max-height: calc(100dvh - 20px - env(safe-area-inset-bottom)); }
+  .ped-modal-acciones { flex-wrap: wrap; }
+  .ped-modal-acciones > button { flex: 1 1 100%; min-height: 44px; }
+  .ped-anticipo-campo .input { min-height: 44px; }
 }

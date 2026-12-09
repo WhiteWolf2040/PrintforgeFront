@@ -34,14 +34,14 @@ const folio = pedido.folio || `PF-${String(pedido.id_pedidos).padStart(3, "0")}`
 
   return (
     <div className="modal-overlay" onClick={onCerrar}>
-      <div className="modal-recibo" onClick={(e) => e.stopPropagation()}>
+      <div className="modal-recibo" role="dialog" aria-modal="true" aria-label="Ticket del pedido" onClick={(e) => e.stopPropagation()}>
         <div className="recibo-header-modal">
           <span>Ticket de pedido</span>
           <div className="recibo-acciones-modal">
             <button className="recibo-btn" onClick={handleImprimir}>
               <Printer size={14} /> Imprimir
             </button>
-            <button className="recibo-cerrar" onClick={onCerrar}>
+            <button type="button" className="recibo-cerrar" aria-label="Cerrar ticket" onClick={onCerrar}>
               <X size={18} />
             </button>
           </div>
