@@ -71,22 +71,14 @@ const FormatoCotizacion = forwardRef(function FormatoCotizacion({ datos }, ref) 
   return (
     <div className="fc-pagina" ref={ref}>
       <header className="fc-header">
-        <div className="fc-logo">
-          <svg viewBox="0 0 100 100" width="70" height="70">
-            <circle cx="50" cy="50" r="48" fill="#c0392b" />
-            <text
-              x="50"
-              y="58"
-              textAnchor="middle"
-              fontSize="30"
-              fontWeight="bold"
-              fill="#ffffff"
-              fontFamily="Georgia, serif"
-            >
-              3D
-            </text>
-          </svg>
-        </div>
+      <div className="fc-logo">
+  <img
+    src="/PRINTFORGE_3D.png"
+    alt="PrintForge"
+    width="80"
+    height="90"
+  />
+</div>
 
         <div className="fc-header-derecha">
           <h1 className="fc-titulo">COTIZACIÓN</h1>
